@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input id="vnosPolje" type="number">
+    <button onclick="izracunaj()">Izračunaj</button>
+    <input id="vnosPolje2" type="number">
+    <button onclick="delitelj()">delitelji</button>
+    <p>zdravo 2 naloga</p>
+    <script>
+        var ime = "filip";
+        let starost = 18 ;
+        const pi = 3.14
+        for (let i=10; i<=25; i++){
+            console.log(i);
+        }
+        
+        let x = 10;
+        while (x <= 25){
+            console.log(x);
+            x++;
+        }
+
+        function izracunaj(){
+            vsota = 0;
+            let N = Number(document.getElementById("vnosPolje").value);
+            for (let j = 0; j<=N; j++){
+                vsota = vsota + j;
+                
+            }
+            console.log(vsota);
+        }
+        
+        function delitelj(){
+            let stevec = 0
+            let N = Number(document.getElementById("vnosPolje2").value);
+            for (let b = 1; b <= N; b++){
+                if (N%b==0){
+                    stevec++
+                    console.log(b)
+                }
+            }
+            console.log(stevec)
+        }
+
+    </script>
+
+    <p>__________________________________________________________________________</p>
+
+    <p id="mojebesedilo" onclick="spremeniVsebino()">Danes je lep dan za programiranje v JavaScriptu.</p>
+
+    <p>__________________________________________________________________________</p>
+    <input id="prvoPolje" type="text">
+    <input id="drugoPolje" type="text">
+    <button onclick="preberiObrazec()">klikni me</button>
+
+    <p>__________________________________________________________________________</p>
+
+    <button id="mojGumb"  onclick="klikniGumb()">3</button>
+
+    <p>__________________________________________________________________________</p>
+
+    <button id="spremeni" onclick="spremeniOzadje()">me</button>
+
+    <p>__________________________________________________________________________</p>
+
+    <button id="prvis" onclick="prikazi()">prikaz</button>
+    <button id="drugis" onclick="skrij()">skrij</button>
+    <p id="besedilo">NEKAksonoi besedilo straight bull shiter wadawd</p>
+
+    <p>__________________________________________________________________________</p>
+
+    <button id="povecaj" onclick="povecaj()">povecaj</button>
+    <button id="zamnjsaj" onclick="zmanjsaj()">zmanjsaj</button> 
+    <p id="bes" style="font-size: 16px;">povecaj/pomanjsaj meeeee</p>
+
+    <p>__________________________________________________________________________</p>
+
+    <button onclick="dodajELE()">dodaj ele</button>
+    <ul id="mojSeznam"></ul>
+
+    <p>__________________________________________________________________________</p>
+
+    <button onclick="clicker()">klikaj me</button>
+    <p id="click">0</p>
+
+    <script>
+        function spremeniVsebino(){
+            let besedilo=""
+            for(let i = 1; i<=30; i++){
+                besedilo=besedilo + (6*i)+ " "
+            }
+            document.getElementById("mojebesedilo").innerHTML = besedilo;
+        }
+
+        function klikniGumb(){
+            let besedilo1="True"
+            let besedilo2="False"
+            let stevec = 0
+            let st=Number(document.getElementById("mojGumb").innerHTML)
+            for (let b = 1; b<=st; b++){
+                if(st%b==0){
+                    stevec++;
+                }
+            }
+
+            if (stevec == 2){
+                document.getElementById("mojGumb").innerHTML = besedilo1;
+            } else {
+                document.getElementById("mojGumb").innerHTML = besedilo2;
+            }
+        }
+
+
+        function preberiObrazec(){
+        let ime = document.getElementById("prvoPolje").value
+        let stevilo = document.getElementById("drugoPolje").value
+        let rezultat = "";
+        let dolzina = Math.max(ime.length, stevilo.length);
+
+        for (let x = 0; x < dolzina; x++){
+            if(x < ime.length){
+            rezultat = rezultat + ime[x]
+            }
+            if(x < stevilo.length){
+            rezultat = rezultat + stevilo[x]
+            }
+        }
+        alert(rezultat);
+    }
+    </script>
+
+    <script>
+        function spremeniOzadje(){
+            document.body.style.backgroundColor = "blue";
+        }
+
+        function prikazi(){
+            document.getElementById("besedilo").style.display = "none";
+        }
+
+        function skrij(){
+            document.getElementById("besedilo").style.display = "block";
+        }
+
+        function povecaj(){
+            let trenutna = parseInt(document.getElementById("bes").style.fontSize);
+            trenutna = trenutna + 5;
+            document.getElementById("bes").style.fontSize = trenutna + "px";
+        }
+
+        function zmanjsaj(){
+            let trenutna = parseInt(document.getElementById("bes").style.fontSize);
+            trenutna = trenutna - 5;
+            document.getElementById("bes").style.fontSize = trenutna + "px";
+        }
+
+        function dodajELE(){
+            let novElement = document.createElement("li");
+            novElement.innerHTML = "novo besedilo"
+            document.getElementById("mojSeznam").appendChild(novElement);
+
+
+        }
+        let ste = 0
+        function clicker(){
+            ste = ste + 1;
+            document.getElementById("click").innerHTML = ste;
+
+        }
+    </script>
+
+
+halo
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
