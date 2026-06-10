@@ -88,6 +88,18 @@
     <button onclick="clicker()">klikaj me</button>
     <p id="click">0</p>
 
+    <p>__________________________________________________________________________</p>
+
+    <div id="kvadrat" style="width: 200px; height: 200px; background-color: red;" onmouseover="cezDiv()" onmouseout="izvenDiva()"></div>
+
+    <p>__________________________________________________________________________</p>
+
+    <p id="time">.</p>
+
+    <p>__________________________________________________________________________</p>
+
+    <p id="pozicija">pozicija miske</p>
+
     <script>
         function spremeniVsebino(){
             let besedilo=""
@@ -173,10 +185,33 @@
 
         }
     </script>
+    
 
+    <script>
+        function cezDiv(){
+            document.getElementById("kvadrat").style.backgroundColor = "blue";
+        }
 
-halo
+        function izvenDiva(){
+            document.getElementById("kvadrat").style.backgroundColor = "red";
+        }
 
+        function izpisiTipko(){
+            console.log(event.key)
+
+        }
+        document.addEventListener("keydown", izpisiTipko)
+
+        function trenutnaUra(){
+            let zdaj = new Date();
+            document.getElementById("time").innerHTML = zdaj.toLocaleTimeString();
+        }
+        setInterval(trenutnaUra, 1000);
+
+        document.addEventListener("mousemove", function(event){
+            document.getElementById("pozicija").innerHTML = "X: " + event.clientX + "Y: " + event.clientY;
+        });
+    </script>
 
 
 
