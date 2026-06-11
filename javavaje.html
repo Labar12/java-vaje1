@@ -213,8 +213,72 @@
         });
     </script>
 
+    <p>__________________________________________________________________________</p>
+
+    <input id="vnosnopolje1" type="text" placeholder="vnesite uporabnisko ime">
+    <input id="vnosnopolje2" type="text" placeholder="vnesite geslo">
+    <input id="vnosnopolje3" type="number" placeholder="vnesite placo">
+
+    <button onclick="preveriime()">preveri ime </button>
+    <button onclick="preverigeslo()">preveri geslo</button>
+    <button onclick="preveriplaco()">preveri placo</button>
 
 
+    <p id="rezultat">.</p>
+
+
+    <script>
+        
+            function preveriime(){
+                let ime = document.getElementById("vnosnopolje1").value;
+                let samostalinki = "aeiouAEIOU";
+                let st = 0;
+                for (i = 0; i< ime.length; i++){
+                    if (samostalinki.includes(ime[i])){
+                        st++;
+                    }
+                }
+                if (3<=st){
+                    document.getElementById("rezultat").innerHTML = "uporabnisko ime je ustrezno "  
+                } else{
+                    document.getElementById("rezultat").innerHTML = "uporabnisko ime ni ustrezno "  
+                }
+            }
+
+            function preverigeslo(){
+                let vs = 0
+                let vnos = document.getElementById("vnosnopolje2").value;
+                for (let x = 0; x < vnos.length; x++){
+                    if (!isNaN(parseInt(vnos[x]))){
+                        vs = vs + parseInt(vnos[x]);
+                    }
+                }
+                if (vs>10){
+                    document.getElementById("rezultat").innerHTML = "geslo je dobro"
+                } else{
+                    document.getElementById("rezultat").innerHTML = "geslo ni mocno"
+                }
+            }
+
+            function preveriplaco(){
+                let placa = Number(document.getElementById("vnosnopolje3").value);
+                let zac = placa;
+                if (placa<1000){
+                    while(placa<1500){
+                        placa = placa * 1.1;
+                    }
+                    let razlika = placa - zac
+                    document.getElementById("rezultat").innerHTML = "Končna plača: " + placa + ", povečala se je za " + razlika;
+                }
+                if (placa>2000){
+                    while(placa>1500){
+                        placa = placa * 0.9;
+                    }
+                    let razlika = zac - placa
+                    document.getElementById("rezultat").innerHTML = "Končna plača: " + placa + ", zmanjsala se je za " + razlika;
+                }
+            }
+    </script>
 
 
 
